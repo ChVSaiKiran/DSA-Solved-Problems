@@ -23,9 +23,9 @@ class Solution {
                 occupied.offer((time + duration) * base + room); cInd++;
             }
             
-            if (cInd < m && !avaliable.isEmpty()) {
+            if (cInd < m && !avaliable.isEmpty()) { //rooms avaliable, so jump to next meeting
                 time = meetings[cInd][0];
-            } else if (!occupied.isEmpty()) {
+            } else if (!occupied.isEmpty()) { // rooms not avaliable, so jump to next free up meeting
                 time = occupied.peek() / base;
             }
         }
